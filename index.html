@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flirt Like a Pro in Under a Minute</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 35%, rgba(227, 28, 37, 0.12) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-timer {
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-timer span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--red);
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(46px, 11vw, 115px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 500px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2.5s infinite;
+        }
+
+        .scroll-cue .arrow {
+            width: 26px;
+            height: 26px;
+            border-right: 2px solid var(--red);
+            border-bottom: 2px solid var(--red);
+            transform: rotate(45deg);
+            opacity: 0.6;
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 20px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 82px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 14px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Move Sections */
+        .move {
+            padding: 90px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .move-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .move-num {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            background: var(--red);
+            flex-shrink: 0;
+        }
+
+        .move-num span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 26px;
+            color: var(--white);
+        }
+
+        .move-time {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .move-time .label {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--gray);
+        }
+
+        .move-time .seconds {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 24px;
+            color: var(--red);
+        }
+
+        .move h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 40px;
+            letter-spacing: 1px;
+            line-height: 1;
+            margin-bottom: 26px;
+        }
+
+        .move p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .move strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .move em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Script Box */
+        .script-box {
+            background: var(--off-black);
+            margin-top: 32px;
+            overflow: hidden;
+        }
+
+        .script-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--gray);
+            padding: 16px 26px;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .script-content {
+            padding: 24px 26px;
+        }
+
+        .script-item {
+            margin-bottom: 18px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .script-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .script-item::before {
+            content: '"';
+            position: absolute;
+            left: 0;
+            top: -2px;
+            font-size: 24px;
+            color: var(--red);
+            font-weight: bold;
+        }
+
+        .script-item p {
+            font-size: 16px;
+            color: var(--off-white);
+            margin: 0;
+            font-style: italic;
+        }
+
+        .script-item .context {
+            font-style: normal;
+            color: var(--gray);
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        /* Key Box */
+        .key-box {
+            background: rgba(227, 28, 37, 0.07);
+            border-left: 3px solid var(--red);
+            padding: 24px 26px;
+            margin-top: 24px;
+        }
+
+        .key-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 10px;
+        }
+
+        .key-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Timeline */
+        .timeline {
+            padding: 70px 0;
+            text-align: center;
+        }
+
+        .timeline-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            margin-bottom: 20px;
+        }
+
+        .timeline-segment {
+            height: 8px;
+            background: var(--off-black);
+            position: relative;
+        }
+
+        .timeline-segment.s1 { width: 60px; background: var(--red); opacity: 0.4; }
+        .timeline-segment.s2 { width: 80px; background: var(--red); opacity: 0.6; }
+        .timeline-segment.s3 { width: 80px; background: var(--red); opacity: 0.8; }
+        .timeline-segment.s4 { width: 60px; background: var(--red); opacity: 1; }
+
+        .timeline-labels {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .timeline-labels span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--gray);
+        }
+
+        .timeline-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-top: 20px;
+        }
+
+        .timeline-title .accent {
+            color: var(--red);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 80px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 23px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 560px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .move-header {
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+            
+            .timeline-bar {
+                flex-wrap: wrap;
+            }
+            
+            .timeline-labels {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-timer">
+            <span>:60</span>
+        </div>
+        <h1>FLIRT LIKE A <span class="accent">PRO</span><br>IN UNDER A MINUTE</h1>
+        <p class="hero-sub">You don't need hours. You need 60 seconds and four moves. Here's how to create instant attraction—fast.</p>
+        <div class="scroll-cue">
+            <div class="arrow"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>Great flirting doesn't require long conversations or perfect timing. The best flirts create more spark in 60 seconds than most men do in an hour. They know exactly what to do and when—no wasted motion, no awkward fumbling.</p>
+            <p>This is your 60-second playbook. Four moves, executed with confidence, that create instant attraction. Master these and you'll never struggle to spark interest again.</p>
+        </section>
+
+        <section class="move">
+            <div class="move-header">
+                <div class="move-num"><span>01</span></div>
+                <div class="move-time">
+                    <span class="label">SECONDS 0-15</span>
+                    <span class="seconds">THE APPROACH</span>
+                </div>
+            </div>
+            <h2>LOCK EYES, SMILE, COMMIT</h2>
+            <p>The first 15 seconds determine everything. <strong>Make eye contact from across the room. Hold it for two seconds. Smile—not a grin, just a slight upturn that says "I see you."</strong> Then walk over without hesitation.</p>
+            <p>Most men fail here. They look away too fast. They hesitate. They approach with uncertain energy. <em>Your confidence in this moment sets the tone for everything that follows.</em></p>
+            <p>Walk directly toward her. Don't weave or wander. Don't look at your phone. Your body language says "I know what I want and I'm going to get it." That decisiveness is attractive before you say a single word.</p>
+            <div class="script-box">
+                <h3>WHAT TO SAY</h3>
+                <div class="script-content">
+                    <div class="script-item">
+                        <p>Hey. I saw you from over there and I had to come say hi.</p>
+                        <span class="context">— Direct, honest, confident. No tricks.</span>
+                    </div>
+                    <div class="script-item">
+                        <p>I noticed you the second I walked in. I'm [name].</p>
+                        <span class="context">— Shows intent without being creepy.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="key-box">
+                <h3>THE KEY</h3>
+                <p>Your opener barely matters. Your energy matters everything. A boring line delivered with confidence beats a clever line delivered with fear every single time.</p>
+            </div>
+        </section>
+
+        <section class="move">
+            <div class="move-header">
+                <div class="move-num"><span>02</span></div>
+                <div class="move-time">
+                    <span class="label">SECONDS 15-30</span>
+                    <span class="seconds">THE HOOK</span>
+                </div>
+            </div>
+            <h2>MAKE AN OBSERVATION, NOT A QUESTION</h2>
+            <p>Now you're in front of her. Most men start interviewing: "What's your name? What do you do? Where are you from?" <strong>This is boring. She's answered these questions a thousand times.</strong></p>
+            <p>Instead, make an observation. Notice something specific about her—her energy, her style, something she's doing—and comment on it. <em>This shows you're actually paying attention, not running a script.</em></p>
+            <p>Observations invite her to share without putting her on the spot. They create conversation flow instead of interview dynamics. They're playful, not procedural.</p>
+            <div class="script-box">
+                <h3>WHAT TO SAY</h3>
+                <div class="script-content">
+                    <div class="script-item">
+                        <p>You have this energy like you're either the most fun person here or you're about to cause trouble. Maybe both.</p>
+                        <span class="context">— Playful assumption, invites her to respond.</span>
+                    </div>
+                    <div class="script-item">
+                        <p>That's a bold choice. [Pointing to something specific.] I respect someone who commits.</p>
+                        <span class="context">— Specific observation, slight tease.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="key-box">
+                <h3>THE KEY</h3>
+                <p>Questions put pressure on her to perform. Observations invite her to play. You're not interrogating—you're starting a game she'll want to join.</p>
+            </div>
+        </section>
+
+        <section class="move">
+            <div class="move-header">
+                <div class="move-num"><span>03</span></div>
+                <div class="move-time">
+                    <span class="label">SECONDS 30-45</span>
+                    <span class="seconds">THE TENSION</span>
+                </div>
+            </div>
+            <h2>TEASE HER AND HOLD EYE CONTACT</h2>
+            <p>By now she's engaged. Time to create polarity. <strong>Light teasing shows you're not intimidated by her. Sustained eye contact creates intimacy.</strong> Together, they generate the electrical charge that separates flirting from friendly conversation.</p>
+            <p>The tease should be playful, not mean. You're gently poking at something she said or did—<em>like you'd tease a friend you're comfortable with.</em> It shows confidence and breaks the "nice stranger" frame.</p>
+            <p>While you tease, hold eye contact. Don't dart your eyes around. Let the moment breathe. This combination—playful words with intense presence—is irresistible.</p>
+            <div class="script-box">
+                <h3>WHAT TO SAY</h3>
+                <div class="script-content">
+                    <div class="script-item">
+                        <p>Wait—you're one of those people. I should've known.</p>
+                        <span class="context">— Said with a smile after she reveals anything about herself.</span>
+                    </div>
+                    <div class="script-item">
+                        <p>You're trouble, aren't you? I can tell. [Hold eye contact.] ...I like it.</p>
+                        <span class="context">— Tease + compliment + tension.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="key-box">
+                <h3>THE KEY</h3>
+                <p>Teasing without eye contact is just joking around. Eye contact without teasing is too intense. The combination creates the push-pull dynamic that sparks attraction.</p>
+            </div>
+        </section>
+
+        <div class="timeline">
+            <div class="timeline-bar">
+                <div class="timeline-segment s1"></div>
+                <div class="timeline-segment s2"></div>
+                <div class="timeline-segment s3"></div>
+                <div class="timeline-segment s4"></div>
+            </div>
+            <div class="timeline-labels">
+                <span>APPROACH</span>
+                <span>HOOK</span>
+                <span>TENSION</span>
+                <span>CLOSE</span>
+            </div>
+            <div class="timeline-title">60 SECONDS. <span class="accent">4 MOVES.</span> DONE.</div>
+        </div>
+
+        <section class="move">
+            <div class="move-header">
+                <div class="move-num"><span>04</span></div>
+                <div class="move-time">
+                    <span class="label">SECONDS 45-60</span>
+                    <span class="seconds">THE CLOSE</span>
+                </div>
+            </div>
+            <h2>STATE YOUR INTENTION AND LEAVE</h2>
+            <p>This is where most men fumble. They overstay. They keep talking until the energy fades. They're afraid to close because closing means risking rejection. <strong>Don't be that guy.</strong></p>
+            <p>End on a high note. Tell her directly that you want to see her again—no hedging, no "maybe we could." <em>State it like a man who knows what he wants.</em> Then get her number (or give her yours) and leave.</p>
+            <p>Leaving first is powerful. It shows you have a life, you're not desperate, and you value your own time. It leaves her wanting more instead of wishing you'd go. Always leave them wanting more.</p>
+            <div class="script-box">
+                <h3>WHAT TO SAY</h3>
+                <div class="script-content">
+                    <div class="script-item">
+                        <p>I have to get back to my friends, but I'd like to see you again. Give me your number.</p>
+                        <span class="context">— Direct, confident, no room for ambiguity.</span>
+                    </div>
+                    <div class="script-item">
+                        <p>This was fun. We should continue it. What's your number—I'll text you.</p>
+                        <span class="context">— Assumes the yes, keeps momentum.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="key-box">
+                <h3>THE KEY</h3>
+                <p>Don't ask "Can I have your number?" That's seeking permission. Say "Give me your number" or "What's your number?" You're leading, not requesting. If she's interested, she'll give it. If not, you saved yourself time.</p>
+            </div>
+        </section>
+
+        <div class="bottom-block">
+            <p>Sixty seconds. Eye contact, smile, approach. Observation, not interrogation. Tease with presence. Close with intention. That's it. Practice these four moves until they're automatic—and watch how fast everything changes.</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
